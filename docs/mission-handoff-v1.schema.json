@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CollaborativeMinD/HMT-Mission-Requirements/blob/main/docs/mission-handoff-v1.schema.json",
+  "title": "Mission traversal handoff v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "mission_id", "baseline", "environment", "requirements", "stages", "trace_links", "decision"],
+  "properties": {
+    "format": {"const": "hmt.mission-handoff.v1"},
+    "mission_id": {"type": "string", "minLength": 1},
+    "baseline": {"type": "string", "minLength": 1},
+    "environment": {"type": "string", "minLength": 1},
+    "requirements": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["id", "statement", "inputs", "expected_effect", "evidence_gate", "falsifier"], "properties": {"id": {"type": "string"}, "statement": {"type": "string"}, "inputs": {"type": "object"}, "expected_effect": {"type": "string"}, "evidence_gate": {"type": "string"}, "falsifier": {"type": "string"}}}},
+    "stages": {"type": "array", "minItems": 5, "items": {"type": "object", "additionalProperties": false, "required": ["name", "status", "artifact_ref", "sha256", "observed_effect", "evidence_ref", "limitations"], "properties": {"name": {"enum": ["requirements", "architecture", "substrate", "governed_models", "mission_assurance", "rrca"]}, "status": {"enum": ["PASS", "HOLD", "NOT_RUN", "GAPS"]}, "artifact_ref": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "observed_effect": {"type": "string"}, "evidence_ref": {"type": "string"}, "limitations": {"type": "array", "items": {"type": "string"}}}}},
+    "trace_links": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["requirement_id", "stage", "effect_ref", "evidence_ref"], "properties": {"requirement_id": {"type": "string"}, "stage": {"type": "string"}, "effect_ref": {"type": "string"}, "evidence_ref": {"type": "string"}}}},
+    "decision": {"type": "object", "additionalProperties": false, "required": ["assurance_disposition", "rrca_state", "next_action"], "properties": {"assurance_disposition": {"type": "string"}, "rrca_state": {"type": "string"}, "next_action": {"type": "string"}}}
+  }
+}
