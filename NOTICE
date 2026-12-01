@@ -1,0 +1,7 @@
+HMT Mission Requirements
+Copyright 2026 CollaborativeMinD
+
+The stateless stdio adapter, strict contract conventions and epistemic boundaries follow
+HMT-Mission-Assurance and HMT-Reverse-Root-Cause-Analysis by CollaborativeMinD, under the
+Apache License 2.0. This package changes their contracts and implements requirements
+engineering, architecture graphs and change impact. It is not wire-compatible with them.

@@ -1,0 +1,5 @@
+{
+  "name": "hmt-mission-requirements-qualification",
+  "private": true,
+  "devDependencies": {"istanbul-lib-instrument": "6.0.3"}
+}

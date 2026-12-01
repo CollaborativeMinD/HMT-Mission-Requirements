@@ -1,0 +1,4 @@
+* text=auto eol=lf
+evidence/** -text -diff
+*.png -text -diff
+*.sqlite -text -diff

@@ -1,0 +1,374 @@
+E702 Multiple statements on one line (semicolon)
+  --> src\hmt_requirements\cli.py:36:29
+   |
+34 |     parser = argparse.ArgumentParser(description=__doc__)
+35 |     sub = parser.add_subparsers(dest="command", required=True)
+36 |     sub.add_parser("schema"); sub.add_parser("example")
+   |                             ^
+37 |     evaluate = sub.add_parser("evaluate")
+38 |     evaluate.add_argument("input", type=Path); evaluate.add_argument("--out", required=True, type=Path)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> src\hmt_requirements\cli.py:38:46
+   |
+36 |     sub.add_parser("schema"); sub.add_parser("example")
+37 |     evaluate = sub.add_parser("evaluate")
+38 |     evaluate.add_argument("input", type=Path); evaluate.add_argument("--out", required=True, type=Path)
+   |                                              ^
+39 |     skill = sub.add_parser("install-skill"); skill.add_argument("destination", type=Path)
+40 |     args = parser.parse_args()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> src\hmt_requirements\cli.py:39:44
+   |
+37 |     evaluate = sub.add_parser("evaluate")
+38 |     evaluate.add_argument("input", type=Path); evaluate.add_argument("--out", required=True, type=Path)
+39 |     skill = sub.add_parser("install-skill"); skill.add_argument("destination", type=Path)
+   |                                            ^
+40 |     args = parser.parse_args()
+41 |     try:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_browser_coverage.py:25:72
+   |
+23 |     counts = [n for file in coverage.values() for branch in file["b"].values() for n in branch]
+24 |     covered = sum(n > 0 for n in counts)
+25 |     evidence = Path(os.environ.get("HMT_EVIDENCE", "evidence/browser")); evidence.mkdir(parents=True, exist_ok=True)
+   |                                                                        ^
+26 |     (evidence / "istanbul.json").write_text(json.dumps(coverage), encoding="utf-8")
+27 |     summary = {"method": "Istanbul AST branch instrumentation; actual Chromium controls",
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_e2e_browser.py:22:38
+   |
+20 |     assert page.locator("#node-list button").count() == 0
+21 |     page.locator("#search").fill("")
+22 |     page.locator("#zoom").fill("150"); page.locator("#zoom").dispatch_event("input")
+   |                                      ^
+23 |     assert page.locator("#graph").get_attribute("width") == "1500"
+24 |     page.locator('#graph g[data-id="P_adapter"]').click()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_e2e_browser.py:30:44
+   |
+28 |         assert page.locator("#" + name.lower()).is_visible()
+29 |     page.locator("#change-node").select_option("G_digest")
+30 |     page.locator("#change-reason").fill(""); page.locator("#analyze").click()
+   |                                            ^
+31 |     assert "Supply a reason" in page.locator("#impact-status").inner_text()
+32 |     page.locator("#change-reason").fill("a" * 2001); page.locator("#analyze").click()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_e2e_browser.py:32:52
+   |
+30 |     page.locator("#change-reason").fill(""); page.locator("#analyze").click()
+31 |     assert "Supply a reason" in page.locator("#impact-status").inner_text()
+32 |     page.locator("#change-reason").fill("a" * 2001); page.locator("#analyze").click()
+   |                                                    ^
+33 |     assert "Supply a reason" in page.locator("#impact-status").inner_text()
+34 |     page.locator("#change-reason").fill("Adversarial deletion")
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_e2e_browser.py:40:59
+   |
+38 |     assert result["paths"] == traverse(build(contract), ["G_digest"])
+39 |     page.locator("#change-operation").select_option("modify")
+40 |     page.locator("#change-node").select_option("R_accept"); page.locator("#analyze").click()
+   |                                                           ^
+41 |     assert json.loads(page.locator("#impact-result").inner_text())["verification_ids"] == ["V_accept"]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_e2e_browser.py:50:72
+   |
+48 |     path = tmp_path / "report.html"
+49 |     path.write_text(report(contract)["html"], encoding="utf-8")
+50 |     evidence = Path(os.environ.get("HMT_EVIDENCE", "evidence/browser")); evidence.mkdir(parents=True, exist_ok=True)
+   |                                                                        ^
+51 |     with sync_playwright() as pw:
+52 |         browser = pw.chromium.launch()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_e2e_cli.py:34:33
+   |
+32 |     assert main() == 0
+33 |     assert json.loads(capsys.readouterr().out)["additionalProperties"] is False
+34 |     path = tmp_path / "bad.json"; path.write_text('{"x":1,"x":2}')
+   |                                 ^
+35 |     assert invoke("evaluate", path, "--out", tmp_path / "never").returncode == 3
+36 |     assert not (tmp_path / "never").exists()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_qualification.py:9:51
+   |
+ 7 | def script(name):
+ 8 |     spec = importlib.util.spec_from_file_location(name, Path("scripts") / (name + ".py"))
+ 9 |     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+   |                                                   ^
+10 |     return module
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_qualification.py:51:18
+   |
+49 |     module = script("tracer")
+50 |     monkeypatch.chdir(tmp_path)
+51 |     module.main(); module.main()
+   |                  ^
+52 |     receipts = list((tmp_path / "evidence/tracer").glob("*.json"))
+53 |     assert len(receipts) == 2
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:25:23
+   |
+23 | @pytest.mark.parametrize("case", ["extra", "duplicate_id", "duplicate_property", "bad_property", "ref", "link", "duplicate_link", "fac…
+24 | def test_contract_rejections(raw, case):
+25 |     if case == "extra": raw["shell"] = "do not execute"
+   |                       ^
+26 |     if case == "duplicate_id": raw["sources"][0]["id"] = "R_accept"
+27 |     if case == "duplicate_property": raw["nodes"][0]["properties"].append(raw["nodes"][0]["properties"][0])
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:26:30
+   |
+24 | def test_contract_rejections(raw, case):
+25 |     if case == "extra": raw["shell"] = "do not execute"
+26 |     if case == "duplicate_id": raw["sources"][0]["id"] = "R_accept"
+   |                              ^
+27 |     if case == "duplicate_property": raw["nodes"][0]["properties"].append(raw["nodes"][0]["properties"][0])
+28 |     if case == "bad_property": prop(raw, "R_accept", "command", "payload")
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:27:36
+   |
+25 |     if case == "extra": raw["shell"] = "do not execute"
+26 |     if case == "duplicate_id": raw["sources"][0]["id"] = "R_accept"
+27 |     if case == "duplicate_property": raw["nodes"][0]["properties"].append(raw["nodes"][0]["properties"][0])
+   |                                    ^
+28 |     if case == "bad_property": prop(raw, "R_accept", "command", "payload")
+29 |     if case == "ref": raw["nodes"][0]["source_refs"] = ["not_found"]
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:28:30
+   |
+26 |     if case == "duplicate_id": raw["sources"][0]["id"] = "R_accept"
+27 |     if case == "duplicate_property": raw["nodes"][0]["properties"].append(raw["nodes"][0]["properties"][0])
+28 |     if case == "bad_property": prop(raw, "R_accept", "command", "payload")
+   |                              ^
+29 |     if case == "ref": raw["nodes"][0]["source_refs"] = ["not_found"]
+30 |     if case == "link": raw["links"][0]["target"] = "not_found"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:29:21
+   |
+27 |     if case == "duplicate_property": raw["nodes"][0]["properties"].append(raw["nodes"][0]["properties"][0])
+28 |     if case == "bad_property": prop(raw, "R_accept", "command", "payload")
+29 |     if case == "ref": raw["nodes"][0]["source_refs"] = ["not_found"]
+   |                     ^
+30 |     if case == "link": raw["links"][0]["target"] = "not_found"
+31 |     if case == "duplicate_link": raw["links"].append(raw["links"][0])
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:30:22
+   |
+28 |     if case == "bad_property": prop(raw, "R_accept", "command", "payload")
+29 |     if case == "ref": raw["nodes"][0]["source_refs"] = ["not_found"]
+30 |     if case == "link": raw["links"][0]["target"] = "not_found"
+   |                      ^
+31 |     if case == "duplicate_link": raw["links"].append(raw["links"][0])
+32 |     if case == "facet": raw["facets"].append(raw["facets"][0])
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:31:32
+   |
+29 |     if case == "ref": raw["nodes"][0]["source_refs"] = ["not_found"]
+30 |     if case == "link": raw["links"][0]["target"] = "not_found"
+31 |     if case == "duplicate_link": raw["links"].append(raw["links"][0])
+   |                                ^
+32 |     if case == "facet": raw["facets"].append(raw["facets"][0])
+33 |     if case == "time": raw["as_of"] = "2026-12-01T00:00:00"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:32:23
+   |
+30 |     if case == "link": raw["links"][0]["target"] = "not_found"
+31 |     if case == "duplicate_link": raw["links"].append(raw["links"][0])
+32 |     if case == "facet": raw["facets"].append(raw["facets"][0])
+   |                       ^
+33 |     if case == "time": raw["as_of"] = "2026-12-01T00:00:00"
+34 |     if case == "prefix": raw["project_id"] = "okay"; raw["sources"][0]["id"] = "AUTO_reserved"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:33:22
+   |
+31 |     if case == "duplicate_link": raw["links"].append(raw["links"][0])
+32 |     if case == "facet": raw["facets"].append(raw["facets"][0])
+33 |     if case == "time": raw["as_of"] = "2026-12-01T00:00:00"
+   |                      ^
+34 |     if case == "prefix": raw["project_id"] = "okay"; raw["sources"][0]["id"] = "AUTO_reserved"
+35 |     if case == "wrong_type": raw["max_age_seconds"] = "5"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:34:24
+   |
+32 |     if case == "facet": raw["facets"].append(raw["facets"][0])
+33 |     if case == "time": raw["as_of"] = "2026-12-01T00:00:00"
+34 |     if case == "prefix": raw["project_id"] = "okay"; raw["sources"][0]["id"] = "AUTO_reserved"
+   |                        ^
+35 |     if case == "wrong_type": raw["max_age_seconds"] = "5"
+36 |     with pytest.raises(ValueError):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_regex_contract.py:34:52
+   |
+32 |     if case == "facet": raw["facets"].append(raw["facets"][0])
+33 |     if case == "time": raw["as_of"] = "2026-12-01T00:00:00"
+34 |     if case == "prefix": raw["project_id"] = "okay"; raw["sources"][0]["id"] = "AUTO_reserved"
+   |                                                    ^
+35 |     if case == "wrong_type": raw["max_age_seconds"] = "5"
+36 |     with pytest.raises(ValueError):
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_regex_contract.py:35:28
+   |
+33 |     if case == "time": raw["as_of"] = "2026-12-01T00:00:00"
+34 |     if case == "prefix": raw["project_id"] = "okay"; raw["sources"][0]["id"] = "AUTO_reserved"
+35 |     if case == "wrong_type": raw["max_age_seconds"] = "5"
+   |                            ^
+36 |     with pytest.raises(ValueError):
+37 |         load(raw)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_unit_evidence.py:38:19
+   |
+36 | def test_witness_claim_mismatch(raw, key, value, code):
+37 |     import json
+38 |     rec = record(); body = json.loads(rec["content"]); body[key] = value
+   |                   ^
+39 |     rec["content"] = canonical(body); rec["sha256"] = digest(rec["content"])
+40 |     raw["evidence"] = [rec]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_unit_evidence.py:38:54
+   |
+36 | def test_witness_claim_mismatch(raw, key, value, code):
+37 |     import json
+38 |     rec = record(); body = json.loads(rec["content"]); body[key] = value
+   |                                                      ^
+39 |     rec["content"] = canonical(body); rec["sha256"] = digest(rec["content"])
+40 |     raw["evidence"] = [rec]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_unit_evidence.py:39:37
+   |
+37 |     import json
+38 |     rec = record(); body = json.loads(rec["content"]); body[key] = value
+39 |     rec["content"] = canonical(body); rec["sha256"] = digest(rec["content"])
+   |                                     ^
+40 |     raw["evidence"] = [rec]
+41 |     assert code in observations(load(raw))[0]["records"][0]["codes"]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests\test_unit_policy.py:30:29
+   |
+28 |     assert "UNKNOWN" in codes(raw)
+29 |     node["state"] = "declared"
+30 |     node["source_refs"] = []; node["verification_refs"] = []
+   |                             ^
+31 |     raw["nodes"][2]["requirement_refs"] = []
+32 |     assert {"PROVENANCE_MISSING", "VERIFICATION_MISSING", "REQUIREMENT_LINK_MISSING"} <= codes(raw)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_unit_trade.py:13:35
+   |
+11 | def test_lower_bounds(raw, field, low, high):
+12 |     raw["trade_study"][field] = raw["trade_study"][field][:low - 1]
+13 |     with pytest.raises(ValueError): load(raw)
+   |                                   ^
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_unit_trade.py:19:35
+   |
+17 | def test_upper_bounds(raw, field, count):
+18 |     raw["trade_study"][field] = [raw["trade_study"][field][0]] * count
+19 |     with pytest.raises(ValueError): load(raw)
+   |                                   ^
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_unit_trade.py:37:23
+   |
+35 | def test_invalid_study(raw, case):
+36 |     s = raw["trade_study"]
+37 |     if case == "order": s["recommendations"].reverse()
+   |                       ^
+38 |     if case == "duplicate_cell": s["cells"].append(s["cells"][0])
+39 |     if case == "unresolved": s["cells"][0]["criterion_id"] = "nonexistent"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_unit_trade.py:38:32
+   |
+36 |     s = raw["trade_study"]
+37 |     if case == "order": s["recommendations"].reverse()
+38 |     if case == "duplicate_cell": s["cells"].append(s["cells"][0])
+   |                                ^
+39 |     if case == "unresolved": s["cells"][0]["criterion_id"] = "nonexistent"
+40 |     if case == "rejected_role": s["candidates"][0]["disposition"] = "OUT_OF_SCOPE_RECC"
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_unit_trade.py:39:28
+   |
+37 |     if case == "order": s["recommendations"].reverse()
+38 |     if case == "duplicate_cell": s["cells"].append(s["cells"][0])
+39 |     if case == "unresolved": s["cells"][0]["criterion_id"] = "nonexistent"
+   |                            ^
+40 |     if case == "rejected_role": s["candidates"][0]["disposition"] = "OUT_OF_SCOPE_RECC"
+41 |     with pytest.raises(ValueError): load(raw)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_unit_trade.py:40:31
+   |
+38 |     if case == "duplicate_cell": s["cells"].append(s["cells"][0])
+39 |     if case == "unresolved": s["cells"][0]["criterion_id"] = "nonexistent"
+40 |     if case == "rejected_role": s["candidates"][0]["disposition"] = "OUT_OF_SCOPE_RECC"
+   |                               ^
+41 |     with pytest.raises(ValueError): load(raw)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests\test_unit_trade.py:41:35
+   |
+39 |     if case == "unresolved": s["cells"][0]["criterion_id"] = "nonexistent"
+40 |     if case == "rejected_role": s["candidates"][0]["disposition"] = "OUT_OF_SCOPE_RECC"
+41 |     with pytest.raises(ValueError): load(raw)
+   |                                   ^
+
+Found 43 errors (8 fixed, 35 remaining).

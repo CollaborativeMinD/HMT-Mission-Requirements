@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="93" time="6.019" timestamp="2026-11-30T19:51:16.167918-10:00" hostname="forge-desktop-01"><testcase classname="tests.test_browser_coverage" name="test_instrumented_browser_branches" time="1.184" /><testcase classname="tests.test_e2e_browser" name="test_actual_report_controls" time="1.072" /><testcase classname="tests.test_e2e_cli" name="test_cli_artifacts" time="1.394" /><testcase classname="tests.test_e2e_cli" name="test_cli_schema_and_invalid" time="0.327" /><testcase classname="tests.test_integration_mcp" name="test_dispatch_limits" time="0.006" /><testcase classname="tests.test_integration_mcp" name="test_real_stdio" time="0.712" /><testcase classname="tests.test_qualification" name="test_structural_limits" time="0.252"><failure message="esprima.error_handler.Error: Line 13: Invalid regular expression">self = &lt;esprima.scanner.Scanner object at 0x000002B1B6DF7770&gt;
+pattern = '&lt;script&gt;[^]*?&lt;\\/script&gt;', flags = ''
+
+    def testRegExp(self, pattern, flags):
+        # The BMP character to use as a replacement for astral symbols when
+        # translating an ES6 "u"-flagged pattern to an ES5-compatible
+        # approximation.
+        # Note: replacing with '\uFFFF' enables false positives in unlikely
+        # scenarios. For example, `[\u{1044f}-\u{10440}]` is an invalid
+        # pattern that would not be detected by this substitution.
+        astralSubstitute = '\uFFFF'
+    
+        # Replace every Unicode escape sequence with the equivalent
+        # BMP character or a constant ASCII code point in the case of
+        # astral symbols. (See the above note on `astralSubstitute`
+        # for more information.)
+        def astralSub(m):
+            codePoint = int(m.group(1) or m.group(2), 16)
+            if codePoint &gt; 0x10FFFF:
+                self.tolerateUnexpectedToken(Messages.InvalidRegExp)
+            elif codePoint &lt;= 0xFFFF:
+                return uchr(codePoint)
+            return astralSubstitute
+        pattern = re.sub(r'\\u\{([0-9a-fA-F]+)\}|\\u([a-fA-F0-9]{4})', astralSub, pattern)
+    
+        # Replace each paired surrogate with a single ASCII symbol to
+        # avoid throwing on regular expressions that are only valid in
+        # combination with the "u" flag.
+        pattern = re.sub(r'[\uD800-\uDBFF][\uDC00-\uDFFF]', astralSubstitute, pattern)
+    
+        # Return a regular expression object for this pattern-flag pair, or
+        # `null` in case the current environment doesn't support the flags it
+        # uses.
+        pyflags = 0 | re.M if 'm' in flags else 0 | re.I if 'i' in flags else 0
+        try:
+&gt;           return re.compile(pattern, pyflags)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\esprima\scanner.py:1040: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\re\__init__.py:289: in compile
+    return _compile(pattern, flags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python314\Lib\re\__init__.py:350: in _compile
+    p = _compiler.compile(pattern, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python314\Lib\re\_compiler.py:762: in compile
+    p = _parser.parse(p, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python314\Lib\re\_parser.py:973: in parse
+    p = _parse_sub(source, state, flags &amp; SRE_FLAG_VERBOSE, 0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python314\Lib\re\_parser.py:460: in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+source = &lt;re._parser.Tokenizer object at 0x000002B1BBCBE200&gt;
+state = &lt;re._parser.State object at 0x000002B1B6E125D0&gt;, verbose = 0, nested = 1
+first = True
+
+    def _parse(source, state, verbose, nested, first=False):
+        # parse a simple pattern
+        subpattern = SubPattern(state)
+    
+        # precompute constants into local variables
+        subpatternappend = subpattern.append
+        sourceget = source.get
+        sourcematch = source.match
+        _len = len
+        _ord = ord
+    
+        while True:
+    
+            this = source.next
+            if this is None:
+                break # end of pattern
+            if this in "|)":
+                break # end of subpattern
+            sourceget()
+    
+            if verbose:
+                # skip whitespace and comments
+                if this in WHITESPACE:
+                    continue
+                if this == "#":
+                    while True:
+                        this = sourceget()
+                        if this is None or this == "\n":
+                            break
+                    continue
+    
+            if this[0] == "\\":
+                code = _escape(source, this, state)
+                subpatternappend(code)
+    
+            elif this not in SPECIAL_CHARS:
+                subpatternappend((LITERAL, _ord(this)))
+    
+            elif this == "[":
+                here = source.tell() - 1
+                # character set
+                set = []
+                setappend = set.append
+    ##          if sourcematch(":"):
+    ##              pass # handle character classes
+                if source.next == '[':
+                    import warnings
+                    warnings.warn(
+                        'Possible nested set at position %d' % source.tell(),
+                        FutureWarning, stacklevel=nested + 6
+                    )
+                negate = sourcematch("^")
+                # check remaining characters
+                while True:
+                    this = sourceget()
+                    if this is None:
+&gt;                       raise source.error("unterminated character set",
+                                           source.tell() - here)
+E                       re.PatternError: unterminated character set at position 8
+
+C:\Python314\Lib\re\_parser.py:568: PatternError
+
+During handling of the above exception, another exception occurred:
+
+    def test_structural_limits():
+        module = script("complexity")
+&gt;       rows = module.measure(Path.cwd())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_qualification.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\complexity.py:38: in measure
+    spans = js_functions(esprima.parseScript(text, loc=True).toDict())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\esprima.py:100: in parseScript
+    return parse(code, options, delegate, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\esprima.py:79: in parse
+    ast = parser.parseModule() if isModule else parser.parseScript()
+                                                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:2867: in parseScript
+    body.append(self.parseStatementListItem())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1548: in parseStatementListItem
+    statement = self.parseLexicalDeclaration(Params(inFor=False))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1628: in parseLexicalDeclaration
+    declarations = self.parseBindingList(kind, options)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1601: in parseBindingList
+    lst = [self.parseLexicalBinding(kind, options)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1591: in parseLexicalBinding
+    init = self.isolateCoverGrammar(self.parseAssignmentExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:503: in isolateCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1430: in parseAssignmentExpression
+    expr = self.parseConditionalExpression()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1338: in parseConditionalExpression
+    expr = self.inheritCoverGrammar(self.parseBinaryExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1280: in parseBinaryExpression
+    expr = self.inheritCoverGrammar(self.parseExponentiationExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1247: in parseExponentiationExpression
+    expr = self.inheritCoverGrammar(self.parseUnaryExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1240: in parseUnaryExpression
+    expr = self.parseUpdateExpression()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1201: in parseUpdateExpression
+    expr = self.inheritCoverGrammar(self.parseLeftHandSideExpressionAllowCall)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1113: in parseLeftHandSideExpressionAllowCall
+    args = self.parseArguments()
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:992: in parseArguments
+    expr = self.isolateCoverGrammar(self.parseAssignmentExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:503: in isolateCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1430: in parseAssignmentExpression
+    expr = self.parseConditionalExpression()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1338: in parseConditionalExpression
+    expr = self.inheritCoverGrammar(self.parseBinaryExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1280: in parseBinaryExpression
+    expr = self.inheritCoverGrammar(self.parseExponentiationExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1247: in parseExponentiationExpression
+    expr = self.inheritCoverGrammar(self.parseUnaryExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1240: in parseUnaryExpression
+    expr = self.parseUpdateExpression()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1201: in parseUpdateExpression
+    expr = self.inheritCoverGrammar(self.parseLeftHandSideExpressionAllowCall)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:1096: in parseLeftHandSideExpressionAllowCall
+    expr = self.inheritCoverGrammar(self.parseNewExpression if self.matchKeyword('new') else self.parsePrimaryExpression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:522: in inheritCoverGrammar
+    result = parseFunction()
+             ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:593: in parsePrimaryExpression
+    token = self.nextRegexToken()
+            ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\parser.py:335: in nextRegexToken
+    token = self.scanner.scanRegExp()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\scanner.py:1127: in scanRegExp
+    value = self.testRegExp(pattern, flags)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\esprima\scanner.py:1042: in testRegExp
+    self.tolerateUnexpectedToken(Messages.InvalidRegExp)
+.venv\Lib\site-packages\esprima\scanner.py:134: in tolerateUnexpectedToken
+    self.errorHandler.tolerateError(self.index, self.lineNumber,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;esprima.error_handler.ErrorHandler object at 0x000002B1B6DF74D0&gt;
+index = 704, line = 13, col = 53, description = 'Invalid regular expression'
+
+    def tolerateError(self, index, line, col, description):
+        error = self.createError(index, line, col, description)
+        if self.tolerant:
+            self.recordError(error)
+        else:
+&gt;           raise error
+E           esprima.error_handler.Error: Line 13: Invalid regular expression
+
+.venv\Lib\site-packages\esprima\error_handler.py:74: Error</failure></testcase><testcase classname="tests.test_qualification" name="test_source_span_boundaries[99-NOMINAL]" time="0.001" /><testcase classname="tests.test_qualification" name="test_source_span_boundaries[100-WATCH]" time="0.001" /><testcase classname="tests.test_qualification" name="test_source_span_boundaries[149-WATCH]" time="0.001" /><testcase classname="tests.test_qualification" name="test_source_span_boundaries[150-REFACTOR]" time="0.001" /><testcase classname="tests.test_qualification" name="test_source_span_boundaries[179-REFACTOR]" time="0.001" /><testcase classname="tests.test_qualification" name="test_source_span_boundaries[180-BLOCK]" time="0.001" /><testcase classname="tests.test_qualification" name="test_function_span_boundaries[44-NOMINAL]" time="0.001" /><testcase classname="tests.test_qualification" name="test_function_span_boundaries[45-WATCH]" time="0.001" /><testcase classname="tests.test_qualification" name="test_function_span_boundaries[49-WATCH]" time="0.001" /><testcase classname="tests.test_qualification" name="test_function_span_boundaries[50-REFACTOR]" time="0.001" /><testcase classname="tests.test_qualification" name="test_function_span_boundaries[59-REFACTOR]" time="0.001" /><testcase classname="tests.test_qualification" name="test_function_span_boundaries[60-BLOCK]" time="0.001" /><testcase classname="tests.test_qualification" name="test_campaign_complete" time="0.041" /><testcase classname="tests.test_qualification" name="test_tracer_append_only" time="0.004" /><testcase classname="tests.test_regex_contract" name="test_id_boundary[]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_id_boundary[9bad]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_id_boundary[two words]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_id_boundary[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_id_boundary[\u03b1node]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_id_boundary[bad/path]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_valid_id[a]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_valid_id[Axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_valid_id[valid_2-name]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[extra]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[duplicate_id]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[duplicate_property]" time="0.002" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[bad_property]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[ref]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[link]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[duplicate_link]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[facet]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[time]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[prefix]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_contract_rejections[wrong_type]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_file_json_boundary[{&quot;x&quot;:1,&quot;x&quot;:2}]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_file_json_boundary[{&quot;x&quot;:NaN}]" time="0.000" /><testcase classname="tests.test_regex_contract" name="test_file_json_boundary[{&quot;x&quot;:Infinity}]" time="0.000" /><testcase classname="tests.test_regex_contract" name="test_file_json_boundary[text3]" time="0.001" /><testcase classname="tests.test_regex_contract" name="test_schema_roundtrip" time="0.036" /><testcase classname="tests.test_unit_evidence" name="test_consistent_record_not_identity_proof" time="0.002" /><testcase classname="tests.test_unit_evidence" name="test_bad_records[change0-CONTEXT_MISMATCH]" time="0.001" /><testcase classname="tests.test_unit_evidence" name="test_bad_records[change1-STALE_OR_FUTURE]" time="0.001" /><testcase classname="tests.test_unit_evidence" name="test_bad_records[change2-STALE_OR_FUTURE]" time="0.001" /><testcase classname="tests.test_unit_evidence" name="test_bad_records[change3-HASH_MISMATCH]" time="0.001" /><testcase classname="tests.test_unit_evidence" name="test_bad_records[change4-INVALID_WITNESS]" time="0.001" /><testcase classname="tests.test_unit_evidence" name="test_witness_claim_mismatch[method-narrative-NOT_EXECUTED]" time="0.001" /><testcase classname="tests.test_unit_evidence" name="test_witness_claim_mismatch[actual-effect committed-OBSERVATION_MISMATCH]" time="0.002" /><testcase classname="tests.test_unit_evidence" name="test_witness_claim_mismatch[verification_id-Other-IDENTITY_MISMATCH]" time="0.001" /><testcase classname="tests.test_unit_evidence" name="test_contradiction_and_age_boundary" time="0.002" /><testcase classname="tests.test_unit_impact" name="test_causal_edge_intervention" time="0.000" /><testcase classname="tests.test_unit_impact" name="test_hypothetical_impact" time="0.003" /><testcase classname="tests.test_unit_impact" name="test_stale_baseline" time="0.003" /><testcase classname="tests.test_unit_impact" name="test_invalid_roots[roots0]" time="0.003" /><testcase classname="tests.test_unit_impact" name="test_invalid_roots[roots1]" time="0.003" /><testcase classname="tests.test_unit_policy" name="test_complete_is_not_execution" time="0.003" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[actor]" time="0.002" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[action]" time="0.002" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[object]" time="0.001" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[condition]" time="0.003" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[acceptance]" time="0.002" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[metric]" time="0.001" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[target]" time="0.001" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[unit]" time="0.001" /><testcase classname="tests.test_unit_policy" name="test_requirement_omission[basis]" time="0.002" /><testcase classname="tests.test_unit_policy" name="test_unknown_sources_and_links" time="0.003" /><testcase classname="tests.test_unit_policy" name="test_inventory_gaps[Q_security]" time="0.001" /><testcase classname="tests.test_unit_policy" name="test_inventory_gaps[E_environment]" time="0.002" /><testcase classname="tests.test_unit_policy" name="test_inventory_gaps[B_capacity]" time="0.001" /><testcase classname="tests.test_unit_policy" name="test_inventory_gaps[I_router]" time="0.001" /><testcase classname="tests.test_unit_policy" name="test_facets_and_modes" time="0.002" /><testcase classname="tests.test_unit_policy" name="test_equation_and_executed_claims" time="0.003" /><testcase classname="tests.test_unit_policy" name="test_terminal_restart_authority" time="0.004" /><testcase classname="tests.test_unit_policy" name="test_undeclared_transition" time="0.003" /><testcase classname="tests.test_unit_trade" name="test_lower_bounds[candidates-4-12]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_lower_bounds[criteria-1-16]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_lower_bounds[source_refs-1-32]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_upper_bounds[candidates-13]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_upper_bounds[criteria-17]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_upper_bounds[source_refs-33]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_full_matrix_and_rejected_preserved" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_invalid_study[order]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_invalid_study[duplicate_cell]" time="0.001" /><testcase classname="tests.test_unit_trade" name="test_invalid_study[unresolved]" time="0.002" /><testcase classname="tests.test_unit_trade" name="test_invalid_study[rejected_role]" time="0.002" /><testcase classname="tests.test_unit_trade" name="test_missing_and_forged_sources" time="0.004" /><testcase classname="tests.test_unit_trade" name="test_insufficient_declaration_stays_insufficient" time="0.001" /></testsuite></testsuites>

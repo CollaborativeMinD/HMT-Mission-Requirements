@@ -1,0 +1,64 @@
+name: Requirements qualification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  native-windows:
+    runs-on: hmt-requirements-windows
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Locked environment
+        shell: powershell
+        run: |
+          python -m uv sync --locked --group dev
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm.cmd ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .venv/Scripts/python -m playwright install chromium
+          exit $LASTEXITCODE
+      - name: Receiver and browser campaign
+        shell: powershell
+        run: |
+          $env:HMT_EVIDENCE = 'evidence/ci/browser'
+          New-Item -ItemType Directory -Path evidence/ci -Force | Out-Null
+          .venv/Scripts/python scripts/tracer.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .venv/Scripts/python -m ruff check src tests scripts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .venv/Scripts/python -m pytest -q --cov --cov-report=json:evidence/ci/coverage.json --junitxml=evidence/ci/tests.xml
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .venv/Scripts/python scripts/check_release.py evidence/ci
+          exit $LASTEXITCODE
+      - name: Build and fresh wheel installation
+        shell: powershell
+        run: |
+          python -m uv build --wheel
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m uv venv .wheel-env
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m uv pip install --python .wheel-env/Scripts/python.exe (Get-ChildItem dist/*.whl).FullName pytest==9.2.0 playwright==1.65.2 jsonschema==4.26.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:HMT_EVIDENCE = Join-Path (Get-Location) 'evidence/ci/installed-browser'
+          $root = (Get-Location).Path
+          $python = Join-Path $root '.wheel-env/Scripts/python.exe'
+          New-Item -ItemType Directory -Path evidence/ci/outside -Force | Out-Null
+          Push-Location evidence/ci/outside
+          & $python -m pytest "$root/tests/test_e2e_cli.py" "$root/tests/test_integration_mcp.py" "$root/tests/test_e2e_browser.py" "$root/tests/test_installed_skill.py" -q "--junitxml=$root/evidence/ci/installed-tests.xml"
+          $result = $LASTEXITCODE
+          Pop-Location
+          exit $result
+      - name: Retain station evidence
+        if: always()
+        shell: powershell
+        run: |
+          $destination = Join-Path $env:LOCALAPPDATA "HMT-Mission-Requirements/ci-evidence/$env:GITHUB_SHA"
+          New-Item -ItemType Directory -Path $destination -Force | Out-Null
+          Copy-Item -Path evidence/ci -Destination $destination -Recurse
+          git rev-parse HEAD | Set-Content (Join-Path $destination 'commit.txt')
+      - name: Publish Forgejo evidence
+        if: always()
+        uses: https://data.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e
+        with:
+          name: requirements-evidence
+          path: evidence/ci/

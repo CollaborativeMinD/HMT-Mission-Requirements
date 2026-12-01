@@ -1,0 +1,8 @@
+........................................................................ [ 75%]
+.......................                                                  [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
+
+Coverage JSON written to file evidence/coverage-fourth.json
+Required test coverage of 90.0% reached. Total coverage: 97.08%
+95 passed in 5.90s

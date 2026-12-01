@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@CSP@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>HMT · Mission Requirements</title><style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0c1424;color:#e4ebfa}
+body{margin:0} header{padding:24px 32px;background:#14233a;border-bottom:1px solid #334863}
+h1{margin:6px 0;font-size:26px}h2{font-size:20px}p{line-height:1.5}small,.muted{color:#b6c8de}
+.badge{display:inline-block;background:#23486a;padding:5px 10px;border-radius:6px}
+nav{display:flex;gap:8px;padding:16px 32px;flex-wrap:wrap}button,input,select{font:inherit;color:inherit;background:#1b304b;border:1px solid #537499;border-radius:5px;padding:8px}
+button{cursor:pointer}button[aria-selected=true]{background:#315d87}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #53d4ba}
+main{padding:0 32px 32px}section[hidden]{display:none}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px}
+.panel{background:#122138;border:1px solid #30455f;border-radius:10px;padding:18px;margin:12px 0}
+#canvas{height:570px;overflow:auto;background:#0b192e;border-radius:8px}svg{display:block}svg text{fill:#e4ebfa;font-size:12px}svg rect{fill:#21415d;stroke:#4ba999}svg line{stroke:#405974;stroke-width:1}svg g{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid #30455f;padding:10px;vertical-align:top}
+.scroll{overflow:auto}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.warning{color:#ffd18f}#results li{margin:8px 0}a{color:#53d4ba}@media(max-width:900px){.layout{display:block}header,nav,main{padding:16px}}
+</style></head><body>
+<header><small>HMT / ENGINEERING WORKSPACE</small><h1>Mission Requirements</h1><p id="scope"></p><span id="status" class="badge"></span><p class="muted">Planning structure and submitted evidence are separate. This report grants no execution or acceptance authority.</p></header>
+<nav aria-label="Report views" id="tabs"></nav><main>
+<section id="architecture"><h2>Architecture graph</h2><div class="toolbar"><label>Search <input id="search" placeholder="ID, label or kind"></label><label>Zoom <input type="range" id="zoom" min="50" max="180" value="100"></label><span id="count"></span></div><div class="layout"><div id="canvas" class="panel"><svg id="graph" role="img" aria-label="Declared dependency graph"></svg></div><aside class="panel"><h2>Element detail</h2><p>Choose a node to inspect its declarations, references and snippet.</p><pre id="detail"></pre></aside></div><div id="node-list" class="toolbar" aria-label="Keyboard accessible graph nodes"></div></section>
+<section id="requirements" hidden><h2>Requirements and policy findings</h2><div id="requirements-body"></div></section>
+<section id="trade" hidden><h2>Trade study</h2><p>SUPPORTED means a quotation is bound to the supplied comparison. Ranking and source authenticity still need review.</p><div id="trade-body"></div></section>
+<section id="evidence" hidden><h2>Submitted evidence</h2><p>No operational evidence is inferred from a complete plan.</p><div id="evidence-body"></div></section>
+<section id="design" hidden><h2>Design patterns and snippets</h2><div id="design-body"></div></section>
+<section id="impact" hidden><h2>Adversarial change impact</h2><p class="warning">Hypothetical only. Remove and modify identify potentially affected consumers; neither changes this baseline.</p><div class="panel toolbar"><label>Element <select id="change-node"></select></label><label>Change <select id="change-operation"><option value="remove">Remove</option><option value="modify">Modify</option></select></label><label>Reason <input id="change-reason" value="Adversarial review"></label><button id="analyze">Analyze impact</button></div><p id="impact-status" role="status"></p><pre id="impact-result"></pre></section>
+<section id="record" hidden><h2>Canonical record</h2><p>The complete input, findings and graph are retained below.</p><pre id="record-body"></pre></section>
+</main><script id="payload" type="application/json">@@PAYLOAD@@</script><script>@@SCRIPT@@</script></body></html>

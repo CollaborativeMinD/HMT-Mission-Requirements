@@ -1,0 +1,2018 @@
+{
+  "project_id": "synthetic_receiver",
+  "baseline": "design-v1",
+  "environment": "local_example",
+  "as_of": "2026-12-01T00:00:00Z",
+  "scope": "Synthetic requirements planning demonstration",
+  "authority": "Human operator retains acceptance",
+  "definition_of_done": "Review all explicit policy facets",
+  "task_plan": [
+    "Inspect source",
+    "Review graph",
+    "Resolve gaps before implementing"
+  ],
+  "gates": [
+    {
+      "id": "GATE_stale",
+      "expected": "Stale requests fail without effects",
+      "verification_refs": [
+        "V_accept"
+      ]
+    }
+  ],
+  "exclusions": [
+    "SysML interoperability",
+    "Operational certification"
+  ],
+  "limitations": [
+    "This example has no execution evidence and proves no deployed behavior."
+  ],
+  "nodes": [
+    {
+      "id": "R_accept",
+      "kind": "requirement",
+      "label": "Reject stale input before admission",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "actor",
+          "value": "E_user_actuator"
+        },
+        {
+          "name": "action",
+          "value": "validate"
+        },
+        {
+          "name": "object",
+          "value": "E_service_effect"
+        },
+        {
+          "name": "condition",
+          "value": "Each submitted request"
+        },
+        {
+          "name": "acceptance",
+          "value": "Stale baseline returns STALE_BASELINE"
+        },
+        {
+          "name": "metric",
+          "value": "unauthorized effects"
+        },
+        {
+          "name": "target",
+          "value": "0"
+        },
+        {
+          "name": "unit",
+          "value": "count"
+        },
+        {
+          "name": "basis",
+          "value": "per rejected request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "V_accept",
+      "kind": "verification",
+      "label": "Stale input test",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "method",
+          "value": "integration"
+        },
+        {
+          "name": "procedure",
+          "value": "Submit wrong digest; check rejection and unchanged input."
+        },
+        {
+          "name": "expected",
+          "value": "STALE_BASELINE; unchanged"
+        },
+        {
+          "name": "claim_level",
+          "value": "planned"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [],
+      "verification_refs": [],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "O_review",
+      "kind": "operation",
+      "label": "Review the returned plan",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "actor",
+          "value": "E_user_actuator"
+        },
+        {
+          "name": "action",
+          "value": "inspect"
+        },
+        {
+          "name": "object",
+          "value": "E_service_effect"
+        },
+        {
+          "name": "condition",
+          "value": "After evaluation"
+        },
+        {
+          "name": "result",
+          "value": "Human acceptance or recorded gaps"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "C_size",
+      "kind": "constraint",
+      "label": "Input bound",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "metric",
+          "value": "canonical request size"
+        },
+        {
+          "name": "target",
+          "value": "1048576"
+        },
+        {
+          "name": "unit",
+          "value": "UTF-8 bytes"
+        },
+        {
+          "name": "basis",
+          "value": "per call, inclusive maximum"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "D_input",
+      "kind": "dependency",
+      "label": "Valid supplied snapshot",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "guarantees",
+          "value": "Explicit context and identity"
+        },
+        {
+          "name": "resources",
+          "value": "Request payload"
+        },
+        {
+          "name": "authority",
+          "value": "Operator controls acceptance"
+        },
+        {
+          "name": "terminal_boundary",
+          "value": "No usable input: stop evaluation, no effects"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "G_digest",
+      "kind": "guard",
+      "label": "Exact baseline match",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "predicate",
+          "value": "digest equals submitted digest"
+        },
+        {
+          "name": "comparison",
+          "value": "equal"
+        },
+        {
+          "name": "threshold",
+          "value": "exact"
+        },
+        {
+          "name": "unit",
+          "value": "SHA-256 hex"
+        },
+        {
+          "name": "basis",
+          "value": "per proposal"
+        },
+        {
+          "name": "history",
+          "value": "No historical state retained; caller supplies each snapshot"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "T_recover",
+      "kind": "transition",
+      "label": "Recover evaluation",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "source_mode",
+          "value": "M_emergency"
+        },
+        {
+          "name": "target_mode",
+          "value": "M_primary"
+        },
+        {
+          "name": "authority",
+          "value": "Caller submits corrected snapshot"
+        },
+        {
+          "name": "guards",
+          "value": "G_digest"
+        },
+        {
+          "name": "recovery",
+          "value": "Validate the complete new request, without carrying old acceptance"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": [
+        "G_digest"
+      ]
+    },
+    {
+      "id": "L_graph",
+      "kind": "model",
+      "label": "Finite dependency graph",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "discrete"
+        },
+        {
+          "name": "expression",
+          "value": "Directed reachability from changed nodes"
+        },
+        {
+          "name": "domain",
+          "value": "Declared graph only"
+        },
+        {
+          "name": "unit",
+          "value": "node count"
+        },
+        {
+          "name": "assumptions",
+          "value": "Edges represent declared dependencies; unmodeled edges remain unknown"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [
+        "B_topology"
+      ],
+      "constraint_refs": [
+        "C_size"
+      ],
+      "guard_refs": []
+    },
+    {
+      "id": "P_adapter",
+      "kind": "design",
+      "label": "Functional core and transport adapter",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "patterns",
+          "value": "Functional core; adapter"
+        },
+        {
+          "name": "behavior",
+          "value": "Validate a snapshot, return derived findings"
+        },
+        {
+          "name": "boundary",
+          "value": "No target I/O"
+        },
+        {
+          "name": "snippet",
+          "value": "result = evaluate(contract)"
+        },
+        {
+          "name": "claim_level",
+          "value": "illustrative"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [
+        "C_size"
+      ],
+      "guard_refs": []
+    },
+    {
+      "id": "E_business_substrate",
+      "kind": "entity",
+      "label": "business_substrate",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "business_substrate"
+        },
+        {
+          "name": "unit",
+          "value": "logical entity"
+        },
+        {
+          "name": "cardinality",
+          "value": "1..1"
+        },
+        {
+          "name": "distribution",
+          "value": "local demonstration"
+        },
+        {
+          "name": "authority",
+          "value": "Operator"
+        },
+        {
+          "name": "meaning",
+          "value": "A declared role within this synthetic design"
+        },
+        {
+          "name": "typing",
+          "value": "Logical entity"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "E_environment",
+      "kind": "entity",
+      "label": "environment",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "environment"
+        },
+        {
+          "name": "unit",
+          "value": "logical entity"
+        },
+        {
+          "name": "cardinality",
+          "value": "1..1"
+        },
+        {
+          "name": "distribution",
+          "value": "local demonstration"
+        },
+        {
+          "name": "authority",
+          "value": "Operator"
+        },
+        {
+          "name": "meaning",
+          "value": "A declared role within this synthetic design"
+        },
+        {
+          "name": "typing",
+          "value": "Logical entity"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "E_review_feedback",
+      "kind": "entity",
+      "label": "review_feedback",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "review_feedback"
+        },
+        {
+          "name": "unit",
+          "value": "logical entity"
+        },
+        {
+          "name": "cardinality",
+          "value": "1..1"
+        },
+        {
+          "name": "distribution",
+          "value": "local demonstration"
+        },
+        {
+          "name": "authority",
+          "value": "Operator"
+        },
+        {
+          "name": "meaning",
+          "value": "A declared role within this synthetic design"
+        },
+        {
+          "name": "typing",
+          "value": "Logical entity"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "E_service_effect",
+      "kind": "entity",
+      "label": "service_effect",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "service_effect"
+        },
+        {
+          "name": "unit",
+          "value": "logical entity"
+        },
+        {
+          "name": "cardinality",
+          "value": "1..1"
+        },
+        {
+          "name": "distribution",
+          "value": "local demonstration"
+        },
+        {
+          "name": "authority",
+          "value": "Operator"
+        },
+        {
+          "name": "meaning",
+          "value": "A declared role within this synthetic design"
+        },
+        {
+          "name": "typing",
+          "value": "Logical entity"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "E_user_actuator",
+      "kind": "entity",
+      "label": "user_actuator",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "user_actuator"
+        },
+        {
+          "name": "unit",
+          "value": "logical entity"
+        },
+        {
+          "name": "cardinality",
+          "value": "1..1"
+        },
+        {
+          "name": "distribution",
+          "value": "local demonstration"
+        },
+        {
+          "name": "authority",
+          "value": "Operator"
+        },
+        {
+          "name": "meaning",
+          "value": "A declared role within this synthetic design"
+        },
+        {
+          "name": "typing",
+          "value": "Logical entity"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "Q_availability",
+      "kind": "quality",
+      "label": "availability",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "availability"
+        },
+        {
+          "name": "criterion",
+          "value": "No operational service is being qualified by this synthetic example"
+        },
+        {
+          "name": "condition",
+          "value": "Planning demonstration"
+        },
+        {
+          "name": "method",
+          "value": "Human applicability review"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "Q_consistency",
+      "kind": "quality",
+      "label": "consistency",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "consistency"
+        },
+        {
+          "name": "criterion",
+          "value": "No operational service is being qualified by this synthetic example"
+        },
+        {
+          "name": "condition",
+          "value": "Planning demonstration"
+        },
+        {
+          "name": "method",
+          "value": "Human applicability review"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "Q_performance",
+      "kind": "quality",
+      "label": "performance",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "performance"
+        },
+        {
+          "name": "criterion",
+          "value": "No operational service is being qualified by this synthetic example"
+        },
+        {
+          "name": "condition",
+          "value": "Planning demonstration"
+        },
+        {
+          "name": "method",
+          "value": "Human applicability review"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "Q_reliability",
+      "kind": "quality",
+      "label": "reliability",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "reliability"
+        },
+        {
+          "name": "criterion",
+          "value": "No operational service is being qualified by this synthetic example"
+        },
+        {
+          "name": "condition",
+          "value": "Planning demonstration"
+        },
+        {
+          "name": "method",
+          "value": "Human applicability review"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "Q_scalability",
+      "kind": "quality",
+      "label": "scalability",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "scalability"
+        },
+        {
+          "name": "criterion",
+          "value": "No operational service is being qualified by this synthetic example"
+        },
+        {
+          "name": "condition",
+          "value": "Planning demonstration"
+        },
+        {
+          "name": "method",
+          "value": "Human applicability review"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "Q_security",
+      "kind": "quality",
+      "label": "security",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "security"
+        },
+        {
+          "name": "criterion",
+          "value": "No operational service is being qualified by this synthetic example"
+        },
+        {
+          "name": "condition",
+          "value": "Planning demonstration"
+        },
+        {
+          "name": "method",
+          "value": "Human applicability review"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "B_capacity",
+      "kind": "substrate",
+      "label": "capacity",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "capacity"
+        },
+        {
+          "name": "value",
+          "value": "Not measured"
+        },
+        {
+          "name": "unit",
+          "value": "unspecified"
+        },
+        {
+          "name": "uncertainty",
+          "value": "Not measured"
+        },
+        {
+          "name": "basis",
+          "value": "Synthetic model only"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "B_hardware_state",
+      "kind": "substrate",
+      "label": "hardware_state",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "hardware_state"
+        },
+        {
+          "name": "value",
+          "value": "Not measured"
+        },
+        {
+          "name": "unit",
+          "value": "unspecified"
+        },
+        {
+          "name": "uncertainty",
+          "value": "Not measured"
+        },
+        {
+          "name": "basis",
+          "value": "Synthetic model only"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "B_timing",
+      "kind": "substrate",
+      "label": "timing",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "timing"
+        },
+        {
+          "name": "value",
+          "value": "Not measured"
+        },
+        {
+          "name": "unit",
+          "value": "unspecified"
+        },
+        {
+          "name": "uncertainty",
+          "value": "Not measured"
+        },
+        {
+          "name": "basis",
+          "value": "Synthetic model only"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "B_topology",
+      "kind": "substrate",
+      "label": "topology",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "topology"
+        },
+        {
+          "name": "value",
+          "value": "Not measured"
+        },
+        {
+          "name": "unit",
+          "value": "unspecified"
+        },
+        {
+          "name": "uncertainty",
+          "value": "Not measured"
+        },
+        {
+          "name": "basis",
+          "value": "Synthetic model only"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "B_uncertainty",
+      "kind": "substrate",
+      "label": "uncertainty",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "category",
+          "value": "uncertainty"
+        },
+        {
+          "name": "value",
+          "value": "Not measured"
+        },
+        {
+          "name": "unit",
+          "value": "unspecified"
+        },
+        {
+          "name": "uncertainty",
+          "value": "Not measured"
+        },
+        {
+          "name": "basis",
+          "value": "Synthetic model only"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "I_api",
+      "kind": "interface",
+      "label": "api",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "api"
+        },
+        {
+          "name": "input",
+          "value": "Request snapshot"
+        },
+        {
+          "name": "output",
+          "value": "Assessment"
+        },
+        {
+          "name": "routing",
+          "value": "Explicit caller invocation"
+        },
+        {
+          "name": "rejection",
+          "value": "Invalid contract yields no assessment"
+        },
+        {
+          "name": "schema",
+          "value": "Request {contract: Contract}"
+        },
+        {
+          "name": "handoff",
+          "value": "Caller to local evaluator"
+        },
+        {
+          "name": "authority",
+          "value": "Caller supplies data; no effect authority"
+        },
+        {
+          "name": "cardinality",
+          "value": "One snapshot per request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "I_filter",
+      "kind": "interface",
+      "label": "filter",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "filter"
+        },
+        {
+          "name": "input",
+          "value": "Request snapshot"
+        },
+        {
+          "name": "output",
+          "value": "Assessment"
+        },
+        {
+          "name": "routing",
+          "value": "Explicit caller invocation"
+        },
+        {
+          "name": "rejection",
+          "value": "Invalid contract yields no assessment"
+        },
+        {
+          "name": "schema",
+          "value": "Request {contract: Contract}"
+        },
+        {
+          "name": "handoff",
+          "value": "Caller to local evaluator"
+        },
+        {
+          "name": "authority",
+          "value": "Caller supplies data; no effect authority"
+        },
+        {
+          "name": "cardinality",
+          "value": "One snapshot per request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "I_queue",
+      "kind": "interface",
+      "label": "queue",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "queue"
+        },
+        {
+          "name": "input",
+          "value": "Request snapshot"
+        },
+        {
+          "name": "output",
+          "value": "Assessment"
+        },
+        {
+          "name": "routing",
+          "value": "Explicit caller invocation"
+        },
+        {
+          "name": "rejection",
+          "value": "Invalid contract yields no assessment"
+        },
+        {
+          "name": "schema",
+          "value": "Request {contract: Contract}"
+        },
+        {
+          "name": "handoff",
+          "value": "Caller to local evaluator"
+        },
+        {
+          "name": "authority",
+          "value": "Caller supplies data; no effect authority"
+        },
+        {
+          "name": "cardinality",
+          "value": "One snapshot per request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "I_router",
+      "kind": "interface",
+      "label": "router",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "router"
+        },
+        {
+          "name": "input",
+          "value": "Request snapshot"
+        },
+        {
+          "name": "output",
+          "value": "Assessment"
+        },
+        {
+          "name": "routing",
+          "value": "Explicit caller invocation"
+        },
+        {
+          "name": "rejection",
+          "value": "Invalid contract yields no assessment"
+        },
+        {
+          "name": "schema",
+          "value": "Request {contract: Contract}"
+        },
+        {
+          "name": "handoff",
+          "value": "Caller to local evaluator"
+        },
+        {
+          "name": "authority",
+          "value": "Caller supplies data; no effect authority"
+        },
+        {
+          "name": "cardinality",
+          "value": "One snapshot per request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "I_scheduler",
+      "kind": "interface",
+      "label": "scheduler",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "scheduler"
+        },
+        {
+          "name": "input",
+          "value": "Request snapshot"
+        },
+        {
+          "name": "output",
+          "value": "Assessment"
+        },
+        {
+          "name": "routing",
+          "value": "Explicit caller invocation"
+        },
+        {
+          "name": "rejection",
+          "value": "Invalid contract yields no assessment"
+        },
+        {
+          "name": "schema",
+          "value": "Request {contract: Contract}"
+        },
+        {
+          "name": "handoff",
+          "value": "Caller to local evaluator"
+        },
+        {
+          "name": "authority",
+          "value": "Caller supplies data; no effect authority"
+        },
+        {
+          "name": "cardinality",
+          "value": "One snapshot per request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "I_switch",
+      "kind": "interface",
+      "label": "switch",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "switch"
+        },
+        {
+          "name": "input",
+          "value": "Request snapshot"
+        },
+        {
+          "name": "output",
+          "value": "Assessment"
+        },
+        {
+          "name": "routing",
+          "value": "Explicit caller invocation"
+        },
+        {
+          "name": "rejection",
+          "value": "Invalid contract yields no assessment"
+        },
+        {
+          "name": "schema",
+          "value": "Request {contract: Contract}"
+        },
+        {
+          "name": "handoff",
+          "value": "Caller to local evaluator"
+        },
+        {
+          "name": "authority",
+          "value": "Caller supplies data; no effect authority"
+        },
+        {
+          "name": "cardinality",
+          "value": "One snapshot per request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "I_webhook",
+      "kind": "interface",
+      "label": "webhook",
+      "state": "not_applicable",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "kind",
+          "value": "webhook"
+        },
+        {
+          "name": "input",
+          "value": "Request snapshot"
+        },
+        {
+          "name": "output",
+          "value": "Assessment"
+        },
+        {
+          "name": "routing",
+          "value": "Explicit caller invocation"
+        },
+        {
+          "name": "rejection",
+          "value": "Invalid contract yields no assessment"
+        },
+        {
+          "name": "schema",
+          "value": "Request {contract: Contract}"
+        },
+        {
+          "name": "handoff",
+          "value": "Caller to local evaluator"
+        },
+        {
+          "name": "authority",
+          "value": "Caller supplies data; no effect authority"
+        },
+        {
+          "name": "cardinality",
+          "value": "One snapshot per request"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "M_primary",
+      "kind": "mode",
+      "label": "primary",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "name",
+          "value": "primary"
+        },
+        {
+          "name": "capability",
+          "value": "Inspect supplied declarations"
+        },
+        {
+          "name": "resources",
+          "value": "Caller-owned snapshot"
+        },
+        {
+          "name": "authority",
+          "value": "No authority granted by this mode"
+        },
+        {
+          "name": "preserved_requirements",
+          "value": "R_accept"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "M_alternate",
+      "kind": "mode",
+      "label": "alternate",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "name",
+          "value": "alternate"
+        },
+        {
+          "name": "capability",
+          "value": "Inspect supplied declarations"
+        },
+        {
+          "name": "resources",
+          "value": "Caller-owned snapshot"
+        },
+        {
+          "name": "authority",
+          "value": "No authority granted by this mode"
+        },
+        {
+          "name": "preserved_requirements",
+          "value": "R_accept"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "M_contingency",
+      "kind": "mode",
+      "label": "contingency",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "name",
+          "value": "contingency"
+        },
+        {
+          "name": "capability",
+          "value": "Inspect supplied declarations"
+        },
+        {
+          "name": "resources",
+          "value": "Caller-owned snapshot"
+        },
+        {
+          "name": "authority",
+          "value": "No authority granted by this mode"
+        },
+        {
+          "name": "preserved_requirements",
+          "value": "R_accept"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "M_emergency",
+      "kind": "mode",
+      "label": "emergency",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "name",
+          "value": "emergency"
+        },
+        {
+          "name": "capability",
+          "value": "Inspect supplied declarations"
+        },
+        {
+          "name": "resources",
+          "value": "Caller-owned snapshot"
+        },
+        {
+          "name": "authority",
+          "value": "No authority granted by this mode"
+        },
+        {
+          "name": "preserved_requirements",
+          "value": "R_accept"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    },
+    {
+      "id": "M_terminal",
+      "kind": "mode",
+      "label": "terminal",
+      "state": "declared",
+      "rationale": "Synthetic local receiver design; human review is required.",
+      "properties": [
+        {
+          "name": "name",
+          "value": "terminal"
+        },
+        {
+          "name": "capability",
+          "value": "Inspect supplied declarations"
+        },
+        {
+          "name": "resources",
+          "value": "Caller-owned snapshot"
+        },
+        {
+          "name": "authority",
+          "value": "No authority granted by this mode"
+        },
+        {
+          "name": "preserved_requirements",
+          "value": "R_accept"
+        }
+      ],
+      "source_refs": [
+        "S_design"
+      ],
+      "requirement_refs": [
+        "R_accept"
+      ],
+      "verification_refs": [
+        "V_accept"
+      ],
+      "substrate_refs": [],
+      "constraint_refs": [],
+      "guard_refs": []
+    }
+  ],
+  "links": [
+    {
+      "source": "D_input",
+      "target": "M_primary",
+      "relation": "governs",
+      "rationale": "Declared mode"
+    },
+    {
+      "source": "D_input",
+      "target": "M_alternate",
+      "relation": "governs",
+      "rationale": "Declared mode"
+    },
+    {
+      "source": "D_input",
+      "target": "M_contingency",
+      "relation": "governs",
+      "rationale": "Declared mode"
+    },
+    {
+      "source": "D_input",
+      "target": "M_emergency",
+      "relation": "governs",
+      "rationale": "Declared mode"
+    },
+    {
+      "source": "D_input",
+      "target": "M_terminal",
+      "relation": "governs",
+      "rationale": "Declared mode"
+    },
+    {
+      "source": "G_digest",
+      "target": "T_recover",
+      "relation": "governs",
+      "rationale": "Recovery guard"
+    },
+    {
+      "source": "D_input",
+      "target": "T_recover",
+      "relation": "governs",
+      "rationale": "Dependency recovery"
+    },
+    {
+      "source": "I_api",
+      "target": "V_accept",
+      "relation": "verified_by",
+      "rationale": "Ingress check"
+    }
+  ],
+  "facets": [
+    {
+      "policy_id": "RE-001",
+      "node_refs": [
+        "R_accept",
+        "V_accept",
+        "O_review"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-002",
+      "node_refs": [
+        "C_size"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-003",
+      "node_refs": [
+        "Q_availability",
+        "Q_consistency",
+        "Q_performance",
+        "Q_reliability",
+        "Q_scalability",
+        "Q_security"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-004",
+      "node_refs": [
+        "E_business_substrate",
+        "E_environment",
+        "E_review_feedback",
+        "E_service_effect",
+        "E_user_actuator"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-005",
+      "node_refs": [
+        "B_capacity",
+        "B_hardware_state",
+        "B_timing",
+        "B_topology",
+        "B_uncertainty"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-006",
+      "node_refs": [
+        "D_input",
+        "G_digest",
+        "T_recover",
+        "M_primary",
+        "M_alternate",
+        "M_contingency",
+        "M_emergency",
+        "M_terminal"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-007",
+      "node_refs": [
+        "L_graph"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-008",
+      "node_refs": [
+        "R_accept",
+        "I_api"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-009",
+      "node_refs": [
+        "I_api",
+        "I_filter",
+        "I_queue",
+        "I_router",
+        "I_scheduler",
+        "I_switch",
+        "I_webhook"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-010",
+      "node_refs": [
+        "ST_delivery"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    },
+    {
+      "policy_id": "RE-011",
+      "node_refs": [
+        "P_adapter"
+      ],
+      "rationale": "Explicit synthetic plan treatment."
+    }
+  ],
+  "trade_study": {
+    "id": "ST_delivery",
+    "question": "How should this planning snapshot be delivered?",
+    "comparison_group": "Local review of a synthetic requirements plan",
+    "candidates": [
+      {
+        "id": "C_primary",
+        "label": "MCP",
+        "disposition": "RETAINED",
+        "rationale": "Declared delivery option for this synthetic example.",
+        "risks": [
+          "Unqualified integration"
+        ]
+      },
+      {
+        "id": "C_alternate",
+        "label": "CLI",
+        "disposition": "RETAINED",
+        "rationale": "Declared delivery option for this synthetic example.",
+        "risks": [
+          "Unqualified integration"
+        ]
+      },
+      {
+        "id": "C_contingency",
+        "label": "Offline report",
+        "disposition": "RETAINED",
+        "rationale": "Declared delivery option for this synthetic example.",
+        "risks": [
+          "Unqualified integration"
+        ]
+      },
+      {
+        "id": "C_emergency",
+        "label": "Retained JSON",
+        "disposition": "RETAINED",
+        "rationale": "Declared delivery option for this synthetic example.",
+        "risks": [
+          "Unqualified integration"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "K_trace",
+        "label": "Traceability",
+        "acceptance": "Preserve stable IDs"
+      },
+      {
+        "id": "K_local",
+        "label": "Local review",
+        "acceptance": "No target access"
+      }
+    ],
+    "source_refs": [
+      "S_design"
+    ],
+    "cells": [
+      {
+        "candidate_id": "C_primary",
+        "criterion_id": "K_trace",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      },
+      {
+        "candidate_id": "C_primary",
+        "criterion_id": "K_local",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      },
+      {
+        "candidate_id": "C_alternate",
+        "criterion_id": "K_trace",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      },
+      {
+        "candidate_id": "C_alternate",
+        "criterion_id": "K_local",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      },
+      {
+        "candidate_id": "C_contingency",
+        "criterion_id": "K_trace",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      },
+      {
+        "candidate_id": "C_contingency",
+        "criterion_id": "K_local",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      },
+      {
+        "candidate_id": "C_emergency",
+        "criterion_id": "K_trace",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      },
+      {
+        "candidate_id": "C_emergency",
+        "criterion_id": "K_local",
+        "status": "SUPPORTED",
+        "judgment": "The supplied design declares this intent; execution remains unverified.",
+        "source_refs": [
+          "S_design"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "role": "primary",
+        "candidate_id": "C_primary",
+        "rationale": "Declared fallback order."
+      },
+      {
+        "role": "alternate",
+        "candidate_id": "C_alternate",
+        "rationale": "Declared fallback order."
+      },
+      {
+        "role": "contingency",
+        "candidate_id": "C_contingency",
+        "rationale": "Declared fallback order."
+      },
+      {
+        "role": "emergency",
+        "candidate_id": "C_emergency",
+        "rationale": "Declared fallback order."
+      }
+    ],
+    "assumptions": [
+      "Trusted human reviews semantic adequacy"
+    ],
+    "validity_conditions": [
+      "Synthetic planning scope only"
+    ],
+    "change_triggers": [
+      "Any real deployment"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S_design",
+      "label": "Synthetic design statement",
+      "locator": "inline:example",
+      "content": "Synthetic design: MCP, CLI, offline report and retained JSON preserve stable IDs and need no target access.",
+      "quote": "Synthetic design: MCP, CLI, offline report and retained JSON preserve stable IDs and need no target access.",
+      "sha256": "e6cd48c5d241c9229e6f1e527b0d82e99d82fc9aa98e1657546b472e550f10ae"
+    }
+  ]
+}

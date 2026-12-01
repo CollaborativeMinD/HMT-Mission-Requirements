@@ -1,0 +1,41 @@
+F....................................................................... [ 93%]
+.....                                                                    [100%]
+================================== FAILURES ===================================
+_________________________ test_actual_report_controls _________________________
+
+raw = {'project_id': 'synthetic_receiver', 'baseline': 'design-v1', 'environment': 'local_example', 'as_of': '2026-12-01T00:00:00Z', ...}
+tmp_path = WindowsPath('C:/Users/charl/AppData/Local/Temp/pytest-of-charl/pytest-94/test_actual_report_controls0')
+
+    def test_actual_report_controls(raw, tmp_path):
+        payload = '</script><script>window.PWNED=true</script> @@SCRIPT@@ &'
+        prop(raw, "P_adapter", "snippet", payload)
+        contract = load(raw)
+        path = tmp_path / "report.html"
+        path.write_text(report(contract)["html"], encoding="utf-8")
+        evidence = Path(os.environ.get("HMT_EVIDENCE", "evidence/browser")); evidence.mkdir(parents=True, exist_ok=True)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            errors, requests = [], []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("request", lambda r: requests.append(r.url))
+            page.goto(path.as_uri())
+            exercise(page, contract)
+            assert page.evaluate("typeof window.PWNED") == "undefined"
+>           assert page.evaluate("JSON.stringify(report.graph)") == json.dumps(build(contract), separators=(",", ":"))
+E           assert '{"baseline_d...al review"}]}' == '{"baseline_d...to_consumer"}'
+E             
+E             Skipping 77 identical leading characters in diff, use -v to show
+E             - 5ce8ed7","nodes":[{"id":"R_accept","kind":"requirement","label":"Reject stale input before admission","state":"declared","rationale":"Synthetic local receiver design; human review is required.","properties":[{"name":"actor","value":"E_user_actuator"},{"name":"action","value":"validate"},{"name":"object","value":"E_service_effect"},{"name":"condition","value":"Each submitted request"},{"name":"acceptance","value":"Stale baseline returns STALE_BASELINE"},{"name":"metric","value":"unauthorized effects"},{"na...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests\test_e2e_browser.py:61: AssertionError
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
+
+Coverage JSON written to file evidence/coverage-initial.json
+Required test coverage of 90.0% reached. Total coverage: 91.20%
+=========================== short test summary info ===========================
+FAILED tests/test_e2e_browser.py::test_actual_report_controls - assert '{"bas...
+1 failed, 76 passed in 5.23s

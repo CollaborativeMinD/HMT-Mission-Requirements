@@ -1,0 +1,46 @@
+[project]
+name = "hmt-mission-requirements"
+version = "0.1.0"
+description = "Traceable mission requirements, architecture graphs, and hypothetical change impact"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["mcp>=1.30,<2", "pydantic>=2.14,<3"]
+
+[project.scripts]
+hmt-mission-requirements = "hmt_requirements.cli:main"
+hmt-mission-requirements-mcp = "hmt_requirements.server:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hmt_requirements"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"SKILL.md" = "hmt_requirements/data/SKILL.md"
+"references" = "hmt_requirements/data/references"
+
+[dependency-groups]
+dev = ["pytest>=9", "pytest-cov>=7", "ruff>=0.14", "jsonschema>=4.25", "pyyaml>=6,<7", "playwright>=1.58,<2", "esprima==4.0.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.coverage.run]
+source = ["src/hmt_requirements", "scripts"]
+branch = true
+parallel = true
+patch = ["subprocess"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

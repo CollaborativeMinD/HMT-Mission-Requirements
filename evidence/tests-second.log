@@ -1,0 +1,47 @@
+F....................................................................... [ 77%]
+C:\Users\charl\Documents\Codex\2026-11-30\my-vaultwarden-and-caddy-containers-are\HMT-Mission-Requirements\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001BA9085CF40>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\charl\Documents\Codex\2026-11-30\my-vaultwarden-and-caddy-containers-are\HMT-Mission-Requirements\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001BA9085CE50>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....................                                                    [100%]
+================================== FAILURES ===================================
+_____________________ test_instrumented_browser_branches ______________________
+
+contract = Contract(schema_version='1.0', project_id='synthetic_receiver', baseline='design-v1', environment='local_example', as_...acy',), validity_conditions=('Synthetic planning scope only',), change_triggers=('Any real deployment',)), evidence=())
+tmp_path = WindowsPath('C:/Users/charl/AppData/Local/Temp/pytest-of-charl/pytest-95/test_instrumented_browser_bran0')
+
+    def test_instrumented_browser_branches(contract, tmp_path):
+        source, target = tmp_path / "original.html", tmp_path / "instrumented.html"
+        source.write_text(report(contract)["html"], encoding="utf-8")
+        subprocess.run(["node", "scripts/instrument.cjs", str(source), str(target)], check=True, timeout=30)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            page.goto(target.as_uri())
+>           exercise(page, contract)
+
+tests\test_browser_coverage.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = <Page url='file:///C:/Users/charl/AppData/Local/Temp/pytest-of-charl/pytest-95/test_instrumented_browser_bran0/instrumented.html'>
+contract = Contract(schema_version='1.0', project_id='synthetic_receiver', baseline='design-v1', environment='local_example', as_...acy',), validity_conditions=('Synthetic planning scope only',), change_triggers=('Any real deployment',)), evidence=())
+
+    def exercise(page, contract):
+>       assert "STRUCTURALLY_COMPLETE" in page.locator("#status").inner_text()
+E       AssertionError: assert 'STRUCTURALLY_COMPLETE' in ''
+E        +  where '' = inner_text()
+E        +    where inner_text = <Locator frame=<Frame name= url='file:///C:/Users/charl/AppData/Local/Temp/pytest-of-charl/pytest-95/test_instrumented_browser_bran0/instrumented.html'> selector='#status'>.inner_text
+E        +      where <Locator frame=<Frame name= url='file:///C:/Users/charl/AppData/Local/Temp/pytest-of-charl/pytest-95/test_instrumented_browser_bran0/instrumented.html'> selector='#status'> = locator('#status')
+E        +        where locator = <Page url='file:///C:/Users/charl/AppData/Local/Temp/pytest-of-charl/pytest-95/test_instrumented_browser_bran0/instrumented.html'>.locator
+
+tests\test_e2e_browser.py:15: AssertionError
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
+
+Coverage JSON written to file evidence/coverage-second.json
+Required test coverage of 90.0% reached. Total coverage: 95.84%
+=========================== short test summary info ===========================
+FAILED tests/test_browser_coverage.py::test_instrumented_browser_branches - A...
+1 failed, 92 passed in 5.69s

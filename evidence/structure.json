@@ -1,0 +1,983 @@
+[
+  {
+    "path": "scripts/campaign.py",
+    "lines": 44,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 20,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "scripts/check_release.py",
+    "lines": 41,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 21,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "scripts/complexity.py",
+    "lines": 46,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 11,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 16,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "scripts/instrument.cjs",
+    "lines": 15,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "scripts/ledger.py",
+    "lines": 23,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "scripts/tracer.py",
+    "lines": 57,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 9,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 27,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/__init__.py",
+    "lines": 3,
+    "band": "NOMINAL",
+    "functions": []
+  },
+  {
+    "path": "src/hmt_requirements/base.py",
+    "lines": 23,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/bindings.py",
+    "lines": 21,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 15,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/checks.py",
+    "lines": 47,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 25,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 10,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/cli.py",
+    "lines": 62,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 7,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 26,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/codec.py",
+    "lines": 33,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 7,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/contract.py",
+    "lines": 65,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/data/ui_graph.js",
+    "lines": 46,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 6,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 6,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 19,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 9,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/data/ui_impact.js",
+    "lines": 31,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 15,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 16,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/data/ui_main.js",
+    "lines": 18,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/data/ui_views.js",
+    "lines": 30,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 10,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 16,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/engine.py",
+    "lines": 22,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 16,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/evidence.py",
+    "lines": 64,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 13,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 24,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 15,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/example.py",
+    "lines": 51,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 15,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 27,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/example_nodes.py",
+    "lines": 73,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 9,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 30,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 25,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/graph.py",
+    "lines": 39,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 29,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/impact.py",
+    "lines": 31,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 10,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 14,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/links.py",
+    "lines": 53,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 30,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 11,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/nodes.py",
+    "lines": 49,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/policy.py",
+    "lines": 60,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 19,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 18,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/records.py",
+    "lines": 42,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/reports.py",
+    "lines": 35,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 10,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/results.py",
+    "lines": 45,
+    "band": "NOMINAL",
+    "functions": []
+  },
+  {
+    "path": "src/hmt_requirements/server.py",
+    "lines": 73,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 14,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 15,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/study.py",
+    "lines": 29,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 24,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/trades.py",
+    "lines": 59,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 7,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "src/hmt_requirements/vocabulary.py",
+    "lines": 32,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/conftest.py",
+    "lines": 28,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 6,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_boundaries.py",
+    "lines": 26,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 19,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_browser_coverage.py",
+    "lines": 31,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 20,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_e2e_browser.py",
+    "lines": 71,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 33,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 24,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 1,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_e2e_cli.py",
+    "lines": 37,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 15,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_installed_skill.py",
+    "lines": 20,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 13,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_integration_mcp.py",
+    "lines": 41,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 6,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 23,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 21,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_mutation.py",
+    "lines": 38,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 6,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 23,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_qualification.py",
+    "lines": 72,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 6,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 13,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 7,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 15,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_regex_contract.py",
+    "lines": 62,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 26,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_release_gate.py",
+    "lines": 29,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 21,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_unit_bindings.py",
+    "lines": 22,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_unit_evidence.py",
+    "lines": 54,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 6,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 9,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_unit_impact.py",
+    "lines": 41,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 7,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_unit_policy.py",
+    "lines": 72,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 2,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 9,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 7,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 5,
+        "band": "NOMINAL"
+      }
+    ]
+  },
+  {
+    "path": "tests/test_unit_trade.py",
+    "lines": 63,
+    "band": "NOMINAL",
+    "functions": [
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 4,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 10,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 12,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 8,
+        "band": "NOMINAL"
+      },
+      {
+        "lines": 3,
+        "band": "NOMINAL"
+      }
+    ]
+  }
+]

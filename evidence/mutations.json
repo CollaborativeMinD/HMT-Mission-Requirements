@@ -1,0 +1,31 @@
+[
+  {
+    "mutant": "stale_guard_deleted",
+    "expected": "ValueError: STALE_BASELINE",
+    "observed": "Accepted proposal",
+    "killed": true
+  },
+  {
+    "mutant": "edge_direction_reversed",
+    "expected": [
+      "A",
+      "B"
+    ],
+    "observed": [
+      "A"
+    ],
+    "killed": true
+  },
+  {
+    "mutant": "hash_check_deleted",
+    "expected": "UNVERIFIED",
+    "observed": "INTEGRITY_CHECKED",
+    "killed": true
+  },
+  {
+    "mutant": "matrix_column_deleted",
+    "expected": 8,
+    "observed": 4,
+    "killed": true
+  }
+]
