@@ -1,0 +1,88 @@
+{
+  "gate_id": "G-TRACER",
+  "requirements": [
+    "RE-008",
+    "RE-010",
+    "RE-012",
+    "RRCA-TRACER-001"
+  ],
+  "timestamp": "2026-12-01T20:42:04.818560+00:00",
+  "expected": {
+    "affected": [
+      "E_receiver",
+      "G_epoch",
+      "I_commit",
+      "M_recovery",
+      "R_auth",
+      "V_stale",
+      "V_valid"
+    ],
+    "unchanged": true,
+    "ancestor_affected": false,
+    "matrix_size": 8,
+    "missing_support_retained": true
+  },
+  "actual": {
+    "affected": [
+      "E_receiver",
+      "G_epoch",
+      "I_commit",
+      "M_recovery",
+      "R_auth",
+      "V_stale",
+      "V_valid"
+    ],
+    "unchanged": true,
+    "ancestor_affected": false,
+    "matrix_size": 8,
+    "missing_support_retained": true
+  },
+  "method": "executed",
+  "status": "PASS",
+  "matrix": [
+    {
+      "candidate": "A",
+      "criterion": "traceability",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate": "A",
+      "criterion": "offline",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate": "B",
+      "criterion": "traceability",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate": "B",
+      "criterion": "offline",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate": "C",
+      "criterion": "traceability",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate": "C",
+      "criterion": "offline",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate": "D",
+      "criterion": "traceability",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "candidate": "D",
+      "criterion": "offline",
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "source_sha256": "759093824e583f4620fe539935f9c331d2ae8e13295b54921e430b8f715b0e7b",
+  "scope": "Synthetic declared dependency graph; no causal or production claim",
+  "falsifier": "A declared downstream node is omitted or the original graph is changed",
+  "proceed_basis": "Expand strict contracts and report projections within TASK_PLAN.md"
+}

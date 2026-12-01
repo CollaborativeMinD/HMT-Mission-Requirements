@@ -13,6 +13,8 @@
 
 Turn mission needs into requirement IDs, inputs, effects, evidence gates and falsifiers. Keep trade-study gaps explicit. Use the [traversal guide](https://github.com/CollaborativeMinD/HMT-Mission-Requirements/blob/main/docs/mission-traversal.md) and [handoff schema](https://github.com/CollaborativeMinD/HMT-Mission-Requirements/blob/main/docs/mission-handoff-v1.schema.json) to index native receipts. The handoff links `x + u -> y -> e` across stages. Holds and gaps stay visible; a modeled or local effect is not a deployed effect. A clean scoped assurance review ends the run; a witnessed contradiction enters RRCA and returns for review.
 
+The [optional traversal runner](examples/mission-traversal/README.md) checks native receipts and assembles the handoff without importing the peer repositories.
+
 
 Traceable mission requirements, architecture graphs, sourced trade studies and hypothetical
 change impact. A concise skill and stateless stdio MCP server implement structural checks

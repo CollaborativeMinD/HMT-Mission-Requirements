@@ -1,0 +1,19 @@
+{
+  "format": "hmt.mission-traversal-plan.v1",
+  "mission_id": "synthetic-sample",
+  "baseline": "sample-v1",
+  "environment": "local-fixture",
+  "next_action": "Replace the synthetic receipts with native observations for a real scope",
+  "requirements": [{
+    "id": "R_sample", "statement": "Return a bounded proposal",
+    "inputs": {"request": "sample"}, "expected_effect": "proposal_only",
+    "evidence_gate": "Five synthetic receipts", "falsifier": "A receipt contradicts the proposal"
+  }],
+  "stages": [
+    {"name": "requirements", "requirement_ids": ["R_sample"], "files": {"receipt": "requirements.json"}, "artifact": "receipt", "status": {"file": "receipt", "pointer": "/status", "map": {"PASS": "PASS"}}, "effect": {"file": "receipt", "pointer": "/effect"}, "checks": [{"file": "receipt", "pointer": "/effect", "equals": "traceable"}], "limitations": ["Synthetic example"]},
+    {"name": "architecture", "requirement_ids": ["R_sample"], "files": {"receipt": "architecture.json"}, "artifact": "receipt", "status": {"file": "receipt", "pointer": "/status", "map": {"PASS": "PASS"}}, "effect": {"file": "receipt", "pointer": "/effect"}, "checks": [{"file": "receipt", "pointer": "/effect", "equals": "qualified pattern"}], "limitations": ["Synthetic example"]},
+    {"name": "substrate", "requirement_ids": ["R_sample"], "files": {"receipt": "substrate.json"}, "artifact": "receipt", "status": {"file": "receipt", "pointer": "/status", "map": {"PASS": "PASS"}}, "effect": {"file": "receipt", "pointer": "/effect"}, "checks": [{"file": "receipt", "pointer": "/effect", "equals": "nominal model"}], "limitations": ["Synthetic example"]},
+    {"name": "governed_models", "requirement_ids": ["R_sample"], "files": {"receipt": "governed_models.json"}, "artifact": "receipt", "status": {"file": "receipt", "pointer": "/status", "map": {"PASS": "PASS"}}, "effect": {"file": "receipt", "pointer": "/effect"}, "checks": [{"file": "receipt", "pointer": "/effect", "equals": "bounded result"}], "limitations": ["Synthetic example"]},
+    {"name": "mission_assurance", "requirement_ids": ["R_sample"], "files": {"receipt": "mission_assurance.json"}, "artifact": "receipt", "status": {"file": "receipt", "pointer": "/status", "map": {"STABLE_AS_IS": "PASS"}}, "effect": {"file": "receipt", "pointer": "/effect"}, "checks": [{"file": "receipt", "pointer": "/effect", "equals": "scoped review"}], "limitations": ["Synthetic example"]}
+  ]
+}

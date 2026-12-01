@@ -26,6 +26,10 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .venv/Scripts/python -m ruff check src tests scripts
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .venv/Scripts/python -m ruff check examples/mission-traversal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .venv/Scripts/python -m unittest discover -s examples/mission-traversal -p test_runner.py -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .venv/Scripts/python -m pytest -q --cov --cov-report=json:evidence/ci/coverage.json --junitxml=evidence/ci/tests.xml
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .venv/Scripts/python scripts/check_release.py evidence/ci

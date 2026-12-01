@@ -13,6 +13,8 @@
 
 Turn mission needs into requirement IDs, inputs, effects, evidence gates and falsifiers. Keep trade-study gaps explicit. Use the [traversal guide](https://github.com/CollaborativeMinD/HMT-Mission-Requirements/blob/main/docs/mission-traversal.md) and [handoff schema](https://github.com/CollaborativeMinD/HMT-Mission-Requirements/blob/main/docs/mission-handoff-v1.schema.json) to index native receipts. The handoff links `x + u -> y -> e` across stages. Holds and gaps stay visible; a modeled or local effect is not a deployed effect. A clean scoped assurance review ends the run; a witnessed contradiction enters RRCA and returns for review.
 
+For cross-repository receipt collection, follow the [optional runner guide](examples/mission-traversal/README.md). Use a reviewed plan and a new output directory; resume only from a verified checkpoint.
+
 
 Run from this package root. Python 3.12 or newer is the intended package interface;
 qualification records name the Python and operating system actually exercised.

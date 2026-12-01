@@ -2,6 +2,8 @@
 
 Start with the requirement and its falsifier. Carry the same requirement ID through every stage. The stages retain their own native contracts; the [handoff schema](mission-handoff-v1.schema.json) is an index of their outputs, not an admission token or a replacement for their receipts.
 
+The [optional traversal runner](../examples/mission-traversal/README.md) checks native receipts, preserves the first failure, and resumes from a verified checkpoint. Each repository still runs independently. The runner can invoke explicit operator-authored commands only when `--execute` is supplied; it never takes commands from evidence.
+
 | Order | Owner | Question | Carry forward |
 | --- | --- | --- | --- |
 | 1 | HMT Mission Requirements | What must be true for inputs **u**? | Traceable requirement **x**, expected effect **y**, evidence gate **e**, falsifier, architecture graph and gaps |
